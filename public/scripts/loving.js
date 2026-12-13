@@ -83,6 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
             star.className = 'love-star';
             star.src = `../assets/stars/${starColors[index % starColors.length]}.png`;
             star.alt = '';
+            const starIndex = index / 13 - 1;
+            star.style.setProperty('--star-column', [1, 6, 10, 3, 8, 1, 6][starIndex]);
+            star.style.setProperty('--star-column-tablet', [1, 4, 6, 2, 5, 1, 4][starIndex]);
+            star.style.setProperty('--star-column-phone', starIndex % 2 + 1);
             star.style.setProperty('--turn', `${(index % 2 ? -1 : 1) * (4 + index % 7)}deg`);
             field.appendChild(star);
         }

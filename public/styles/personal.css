@@ -980,7 +980,7 @@
 .love-thought.is-quote::before { content: '“'; margin-right: 4px; }
 .love-thought.is-quote::after { content: '”'; margin-left: 4px; }
 .love-thought.is-underline { text-decoration: underline; text-decoration-color: #f07691; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.love-star { width: clamp(30px, 4vw, 58px); aspect-ratio: 1; object-fit: contain; justify-self: center; transform: rotate(var(--turn)); }
+.love-star { grid-column: var(--star-column); width: clamp(30px, 4vw, 58px); max-width: 100%; aspect-ratio: 1; object-fit: contain; justify-self: center; transform: rotate(var(--turn)); }
 .love-visual {
     display: block;
     width: 100%;
@@ -999,6 +999,7 @@
 
 @media (max-width: 760px) {
     .loving-field { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .love-star { grid-column: var(--star-column-tablet); }
     .love-thought { grid-column: span var(--mobile-span, 3) !important; }
     .love-visual { grid-column: span var(--mobile-span, 3) !important; max-height: 220px; }
 }
@@ -1006,6 +1007,7 @@
 @media (max-width: 440px) {
     .loving-canvas { padding: 26px 14px; }
     .loving-field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .love-star { grid-column: var(--star-column-phone); }
     .love-thought { grid-column: span 1 !important; min-height: 78px; }
     .love-thought.is-wide, .love-thought.is-script { grid-column: 1 / -1 !important; }
     .love-visual { grid-column: span 1 !important; max-height: 180px; }
